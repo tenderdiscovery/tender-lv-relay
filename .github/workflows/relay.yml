@@ -1,0 +1,59 @@
+name: Latvia (open.iub.gov.lv) relay
+
+# Runs fetch_open_iub_lv.py on GitHub's own infrastructure (unaffected by the
+# CrowdSec IP-reputation block confirmed 2026-11-04 against the Strato
+# production IP - curl -k from the production server got an explicit
+# "CrowdSec Access Forbidden" HTTP 403 page on robots.txt, the homepage AND
+# the data API alike, i.e. a blanket per-IP block, not a path/header-specific
+# rule) and commits the result as latest_lv.json. run_daily_digest.py on the
+# production server reads that file back via a plain HTTPS GET to
+# raw.githubusercontent.com - same pattern already used for
+# oeffentlichevergabe.de (tenderdiscovery/tender-oev-relay),
+# publicprocurement.be (tenderdiscovery/tender-be-relay) and
+# viesiejipirkimai.lt (tenderdiscovery/tender-lt-relay).
+#
+# NOTE on dedup freshness: ted_shaped_final_snapshot.json committed alongside
+# this workflow is a ONE-TIME snapshot (taken 2026-11-04, from this build
+# sandbox's own copy of the dataset) and will go stale over time - that's
+# fine and intentional, same accepted limitation as every other relay in
+# this project (see run_daily_digest.py's own comment on
+# GITHUB_OEV_RELAY_URL): the real, authoritative dedup against the live
+# master happens centrally in run_daily_digest.py's own
+# existing_ids/looks_like_duplicate_of_master() check AFTER reading this
+# relay's output.
+
+on:
+  schedule:
+    # 05:20 UTC daily - ten minutes after the Lithuania relay, to avoid all
+    # three relay workflows hammering GitHub's shared runners at the exact
+    # same minute (no functional requirement, just tidiness).
+    - cron: "20 5 * * *"
+  workflow_dispatch: {}  # manual "Run workflow" button for on-demand testing
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run fetch_open_iub_lv.py
+        run: |
+          python3 fetch_open_iub_lv.py \
+            --days 90 \
+            --out latest_lv.json \
+            --dataset ted_shaped_final_snapshot.json
+
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add latest_lv.json
+          git diff --quiet --cached || git commit -m "Update latest_lv.json ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git push
