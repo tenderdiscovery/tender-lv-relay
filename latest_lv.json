@@ -30,5 +30,37 @@
     "source": "open.iub.gov.lv",
     "correctionKey": "6ac0d8cc-f404-4dc2-b465-c584ef75a872",
     "isCorrectionHint": false
+  },
+  {
+    "publicationNumber": "LV-edc10fb4-2abd-41cf-936c-7221c2ff641e",
+    "title": "Pieteikumu sistēmas Ivanti atjaunošana",
+    "buyerName": "Valsts sabiedrība ar ierobežotu atbildību \"Bērnu klīniskā universitātes slimnīca\"",
+    "country": "LVA",
+    "publicationDate": "2026-09-17",
+    "deadline": null,
+    "noticeType": "lv-contract-execution",
+    "procedureType": null,
+    "cpvCodes": [
+      "72260000-5"
+    ],
+    "estimatedValue": null,
+    "currency": null,
+    "description": null,
+    "originalUrl": null,
+    "lotName": null,
+    "awardedTo": null,
+    "documentsUrl": null,
+    "contractDurationMonths": null,
+    "buyerEmail": "harijs.eglitis@bkus.lv",
+    "buyerLegalType": "pub-undert-cga",
+    "buyerActivity": "health",
+    "contractFolderId": "58ced79a-8fcb-490b-8ad7-f390e841d726",
+    "internalId": "BKUS 2025/77",
+    "procedureCode": "execution",
+    "accelerated": null,
+    "performanceLocation": null,
+    "source": "open.iub.gov.lv",
+    "correctionKey": "58ced79a-8fcb-490b-8ad7-f390e841d726",
+    "isCorrectionHint": false
   }
 ]
