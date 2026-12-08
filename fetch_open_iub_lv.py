@@ -439,8 +439,14 @@ PUBNUM_PREFIX = "LV"
 KEYWORDS = [
     "DriveLock", "idgard", "BitLocker", "Sealed Cloud", "HYPERSECURE",
     "Endpoint Security", "Datenräume", "Wechseldatenträger",
-    "virtueller Datenraum", "Festplattenverschlüsselung", "IGEL", "IGEL OS",
-    "Managed File Transfer", "ESET Endpoint", "SIEM/SOC", "File Share",
+    # Task #115 (2026-12-08): bare "IGEL" entfernt (war hier zusaetzlich zu
+    # "IGEL OS" vorhanden) - "Igel" ist auch das deutsche Wort fuer das Tier
+    # und matcht als vollstaendiges Wort in fachfremden Ausschreibungen (live
+    # bestaetigt: LSA-115332720, Magdeburg Fliesenarbeiten, gefunden ueber
+    # genau den Suchbegriff "IGEL"). Siehe fetch_new_notices.py (Task #114)
+    # fuer die vollstaendige Begruendung inkl. TED-API-Testzahlen.
+    "virtueller Datenraum", "Festplattenverschlüsselung", "IGEL OS",
+    "Managed File Transfer", "Enterprise File Sync and Share", "ESET Endpoint", "SIEM/SOC", "File Share",
     "Virtual Data Room", "Removable Media Control", "Full Disk Encryption",
     "Secure File Transfer", "Secure File Exchange", "Application Control",
     "BitLocker Management", "USB Control", "USB-Kontrolle",
@@ -478,6 +484,40 @@ KEYWORDS = [
     "datu suverenitāte", "datu rezidence", "regulēta nozare",
     "drošības apziņa", "IT drošības apmācība",
     "SOC",
+    # Task #93 (2026-12-02): Wettbewerber-Produktnamen aus dem Frontend-
+    # Scoring-Profil "Wettbewerber" (keyword_api.php) ergaenzt - bisher
+    # fetch-seitig komplett ungefiltert, d.h. eine Ausschreibung, die NUR
+    # einen Konkurrenzbegriff (z.B. "Ivanti") und keinen unserer eigenen
+    # DriveLock/idgard-Begriffe enthaelt, wurde nie abgeholt und konnte vom
+    # Scoring-Profil deshalb auch nie markiert werden (konkret beobachtet:
+    # TED-Notiz 730151-2026, Koeln, Ivanti-Rahmenvertrag). ACHTUNG: "Box",
+    # "SharePoint", "OneDrive", "Dropbox", "Nextcloud", "ownCloud" sind auch
+    # mit Wortgrenzen (\b) als Allgemeinbegriffe riskanter als die anderen,
+    # eindeutigen Produktnamen hier - noch nicht einzeln live gegen diese
+    # Quelle getestet, im Zweifel Treffer mit diesen Begriffen beim
+    # Review kritischer pruefen.
+    "Microsoft Intune", "Microsoft Defender",
+    "Sophos",
+    "Trellix",
+    "Ivanti",
+    "Lumension",
+    "Netwrix Endpoint Protector",
+    "CoSoSys",
+    "itWatch",
+    "Raynet",
+    "WinMagic",
+    "BitTruster",
+    "MagicSword",
+    "ThreatLocker",
+    "Proofpoint",
+    "Rapid7",
+    "FTAPI",
+    "DRACOON",
+    "OneDrive",
+    "ownCloud",
+    "Nextcloud",
+    "Citrix ShareFile",
+    "Tresorit",
 ]
 KEYWORD_PATTERN = re.compile(r"\b(?:" + "|".join(re.escape(k) for k in KEYWORDS) + r")\b", re.IGNORECASE)
 
